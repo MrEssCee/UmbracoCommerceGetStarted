@@ -1,0 +1,11 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Home>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = "_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h1 class="fw-bold">@Model.Title</h1>
+    <p class="lead">@Model.Summary</p>
+    <a href="/products" class="btn btn-primary">Look at our products</a>
+</div>

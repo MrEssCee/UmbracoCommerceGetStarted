@@ -1,0 +1,74 @@
+﻿@{
+    Layout = "_Layout.cshtml";
+}
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Basket>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    var store = Model.Value<StoreReadOnly>("store", fallback: Fallback.ToAncestors);
+    var currentOrder = CommerceApi.Instance.GetCurrentOrder(store.Id);
+    if (currentOrder == null)
+    {
+        // If there's no current order, redirect to products page
+        // or handle it in the Controller.
+        <script>
+            window.location.href = "/products";
+        </script>
+
+        return;
+    }
+    ;
+}
+
+@using (Html.BeginUmbracoForm("UpdateBasket", "BasketSurface"))
+{
+    <div class="container my-5">
+        <h2 class="fw-bold mb-4">Your Basket</h2>
+
+        <div class="list-group mb-4">
+            @foreach (var item in currentOrder.OrderLines.Select((ol, i) => new
+            {
+                OrderLine = ol,
+                Index = i
+            }))
+            {
+                <div class="list-group-item p-4 border rounded shadow-sm">
+                    @Html.Hidden($"orderLines[{item.Index}].OrderId", item.OrderLine.Id)
+                    @Html.Hidden($"orderLines[{item.Index}].Quantity", (int)item.OrderLine.Quantity, new { @type = "number" })
+                    @Html.Hidden($"orderLines[{item.Index}].ProductReference", item.OrderLine.ProductReference)
+
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h5 class="mb-1 fw-bold">@item.OrderLine.Name</h5>
+                            <p class="mb-1 text-muted">Price: @item.OrderLine.BasePrice.Value.WithoutTax.ToString("C0")</p>
+                            <p class="mb-0 text-secondary">Quantity: @Convert.ToInt32(@item.OrderLine.Quantity)</p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <a href="@Url.SurfaceAction("RemoveFromBasket", "BasketSurface", new { OrderLineId = item.OrderLine.Id })" class="btn btn-outline-danger">
+                                <i class="bi bi-trash"></i> Remove
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary mb-3">Update Basket</button>
+
+        @{
+            var success = TempData["SuccessMessage"]?.ToString();
+        }
+
+        @if (!string.IsNullOrWhiteSpace(success))
+        {
+            <div class="alert alert-success">@success</div>
+        }
+
+        @Html.ValidationMessage("UpdateBasket", "", new { @class = "text-danger" })
+
+        <div class="mt-4">
+            <a href="/checkout" class="btn btn-success">Proceed to checkout</a>
+        </div>
+    </div>
+
+}

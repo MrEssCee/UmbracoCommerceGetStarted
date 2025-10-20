@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UmbracoCommerceGetStarted", "UmbracoCommerceGetStarted.csproj", "{34039E7B-B84F-D623-F576-EBA286C14CF5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{34039E7B-B84F-D623-F576-EBA286C14CF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34039E7B-B84F-D623-F576-EBA286C14CF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34039E7B-B84F-D623-F576-EBA286C14CF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34039E7B-B84F-D623-F576-EBA286C14CF5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A7D92F89-CFB0-4595-9508-FF5348FF3BA9}
+	EndGlobalSection
+EndGlobal

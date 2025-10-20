@@ -1,0 +1,26 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Products>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = "_Layout.cshtml";
+}
+<div class="container my-5">
+    <h1 class="fw-bold mb-4">List of Products</h1>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+        @foreach (var i in Model.Children)
+        {
+            if (i is Product product)
+            {
+                <div class="col">
+                    <div class="card h-100 text-center">
+                        <img src="@product.ProductImage!.Url()" class="card-img-top mx-auto" style="width: 100px; height: 100px; object-fit: contain;" alt="@product.ProductTitle" />
+                        <div class="card-body">
+                            <h5 class="card-title">@product.ProductTitle</h5>
+                            <a href="@i.Url()" class="btn btn-outline-primary">View Product</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

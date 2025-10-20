@@ -1,0 +1,17 @@
+﻿@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+@{
+    var success = TempData["SuccessMessage"]?.ToString();
+
+    if (!string.IsNullOrWhiteSpace(success))
+    {
+        <!-- Success message box -->
+        <div class="alert alert-success">@success</div>
+    }
+
+    <!-- Action buttons for basket and shopping -->
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="/basket" class="btn btn-primary">Proceed</a>
+        <a href="/products" class="btn btn-outline-secondary">Continue shopping</a>
+    </div>
+}

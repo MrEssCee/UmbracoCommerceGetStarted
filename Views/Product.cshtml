@@ -1,0 +1,42 @@
+﻿@using Umbraco.Commerce.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Product>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = "_Layout.cshtml";
+    var store = Model.Value<StoreReadOnly>("store", fallback: Fallback.ToAncestors);
+    var prod = CommerceApi.Instance.GetProduct(store!.Id, Model.Key.ToString(), "en-GB");
+    var price = prod.TryCalculatePrice();
+}
+
+@using (Html.BeginUmbracoForm("AddToBasket", "BasketSurface"))
+{
+    @Html.Hidden("productReference", Model.Key.ToString())
+
+    <div class="container my-5">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-5 text-center">
+                <img src="@Model.ProductImage!.Url()" alt="@Model.ProductTitle" class="img-fluid rounded" />
+            </div>
+            <div class="col-md-7">
+                <h1 class="fw-bold">@Model.ProductTitle</h1>
+                <h2 class="h5 text-muted mb-3">@Model.ProductDescription</h2>
+                <p class="fs-5">
+                    Our price excluding VAT: <strong>@price.Result?.WithoutTax.ToString("C0")</strong>
+                </p>
+
+                @if (Model.Stock == 0)
+                {
+                    <p class="text-danger fw-semibold">Sorry, out of stock</p>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-success">Add to Basket</button>
+                }
+            </div>
+        </div>
+
+        <div class="mt-4">
+            @await Html.PartialAsync("~/Views/Partials/shop/Notifications.cshtml")
+        </div>
+    </div>
+}
